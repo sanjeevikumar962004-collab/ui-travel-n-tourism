@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour Packages - Stackly Travels</title>
+    <meta name="description" content="Choose from our best tour packages and make your journey unforgettable with Stackly Travels.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Yellowtail&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div class="loader-container" id="pageLoader">
+        <div class="wind-line wind-1"></div>
+        <div class="wind-line wind-2"></div>
+        <div class="wind-line wind-3"></div>
+        <div class="wind-line wind-4"></div>
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="bird-wrapper">
+            <svg class="bird-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 44.5 35 L 6 58 C 4.5 59, 4.5 61, 7 61 L 44.5 50 Z" fill="var(--bal-bird-secondary)"/>
+                <path d="M 55.5 35 L 94 58 C 95.5 59, 95.5 61, 93 61 L 55.5 50 Z" fill="var(--bal-bird-secondary)"/>
+                <rect x="25" y="44" width="5" height="12" rx="2.5" fill="var(--bal-bird-highlight)"/>
+                <rect x="70" y="44" width="5" height="12" rx="2.5" fill="var(--bal-bird-highlight)"/>
+                <path d="M 44.5 75 L 22 86 C 21 86.5, 21 88, 23 88 L 44.5 82 Z" fill="var(--bal-bird-secondary)"/>
+                <path d="M 55.5 75 L 78 86 C 79 86.5, 79 88, 77 88 L 55.5 82 Z" fill="var(--bal-bird-secondary)"/>
+                <path d="M 50 10 C 53 10, 55.5 14, 55.5 22 L 55.5 75 C 55.5 84, 53 90, 50 90 C 47 90, 44.5 84, 44.5 75 L 44.5 22 C 44.5 14, 47 10, 50 10 Z" fill="var(--bal-bird-primary)"/>
+                <path d="M 47.5 22 Q 50 19, 52.5 22 Q 50 25, 47.5 22 Z" fill="var(--bal-bird-highlight)"/>
+                <path d="M 50 70 L 48.5 88 L 51.5 88 Z" fill="var(--bal-bird-highlight)"/>
+            </svg>
+        </div>
+        <div class="loading-text">Loading...</div>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- Header / Navbar -->
+    <header class="navbar-header">
+        <div class="container nav-container">
+            <a href="index.html" class="brand-logo" id="brandLogo">
+                <img src="images/flight logo.webp" alt="Stackly Travels Logo" class="logo-img">
+                <div class="logo-text">
+                    <span class="brand-name">Stackly</span>
+                    <span class="brand-subtext">TRAVELS</span>
+                </div>
+            </a>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link" id="navHome">Home</a>
+                <a href="destinations.html" class="nav-link" id="navDestinations">Destinations</a>
+                <a href="packages.html" class="nav-link active" id="navPackages">Packages</a>
+                <a href="about.html" class="nav-link" id="navAbout">About Us</a>
+                <a href="contact.html" class="nav-link" id="navContact">Contact Us</a>
+
+                <!-- Mobile Only Actions -->
+                <div class="mobile-nav-actions">
+                    <a href="login.html" class="btn btn-outline" id="mobileBtnLogin">Log In</a>
+                    <a href="book.html" class="btn btn-primary" id="mobileBtnBookNow">Book Now</a>
+                </div>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="login.html" class="btn btn-outline" id="btnLogin">Log In</a>
+                <a href="book.html" class="btn btn-primary" id="btnBookNowHeader">Book Now</a>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu" aria-expanded="false">
+                    <span class="toggle-bar bar-1"></span>
+                    <span class="toggle-bar bar-2"></span>
+                    <span class="toggle-bar bar-3"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Tour Packages Hero Banner Section -->
+    <section class="dest-hero-section pkg-hero-section">
+        <div class="dest-hero-bg">
+            <img src="images/maldives escape.webp" alt="Tour Packages" class="dest-hero-img">
+            <div class="dest-hero-overlay"></div>
+        </div>
+        <div class="container dest-hero-container">
+            <div class="dest-hero-content">
+                <h1 class="dest-hero-title">Tour Packages</h1>
+                <p class="dest-hero-sub">Choose from our best tour packages and make your journey unforgettable.</p>
+                <nav class="dest-breadcrumb" aria-label="breadcrumb">
+                    <a href="index.html" class="crumb-link">Home</a>
+                    <i data-lucide="chevron-right" class="crumb-icon"></i>
+                    <span class="crumb-active">Packages</span>
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Category Tab Bar Selector -->
+    <section class="pkg-category-section">
+        <div class="container">
+            <div class="pkg-category-card">
+                <div class="pkg-tabs-wrapper" id="pkgTabsWrapper">
+                    <button class="pkg-tab-btn active" data-category="all">
+                        <i data-lucide="layout-grid" class="tab-icon"></i>
+                        <span>All Packages</span>
+                    </button>
+                    <button class="pkg-tab-btn" data-category="honeymoon">
+                        <i data-lucide="heart" class="tab-icon"></i>
+                        <span>Honeymoon</span>
+                    </button>
+                    <button class="pkg-tab-btn" data-category="family">
+                        <i data-lucide="users" class="tab-icon"></i>
+                        <span>Family</span>
+                    </button>
+                    <button class="pkg-tab-btn" data-category="adventure">
+                        <i data-lucide="compass" class="tab-icon"></i>
+                        <span>Adventure</span>
+                    </button>
+                    <button class="pkg-tab-btn" data-category="luxury">
+                        <i data-lucide="crown" class="tab-icon"></i>
+                        <span>Luxry</span>
+                    </button>
+                    <button class="pkg-tab-btn" data-category="beach">
+                        <i data-lucide="palmtree" class="tab-icon"></i>
+                        <span>Beach</span>
+                    </button>
+                    <button class="pkg-tab-btn" data-category="cruise">
+                        <i data-lucide="ship" class="tab-icon"></i>
+                        <span>Cruise</span>
+                    </button>
+                    <button class="pkg-tab-btn" data-category="city">
+                        <i data-lucide="building" class="tab-icon"></i>
+                        <span>City Tours</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Section: Sidebar & Packages Grid -->
+    <section class="dest-main-section pkg-main-section">
+        <div class="container">
+            <!-- Top Bar (Count & Sort) -->
+            <div class="dest-top-bar">
+                <div class="dest-count-text" id="showingCountText">
+                    Showing 1 - 9 of 24 Destinations
+                </div>
+                <div class="dest-sort-wrapper">
+                    <label for="sortPackages" class="sort-label">Sort By :</label>
+                    <div class="select-dropdown-wrap">
+                        <select id="sortPackages" class="dest-sort-select">
+                            <option value="popularity" selected>Popularity</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Rating</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="select-icon"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Grid: Sidebar + Packages -->
+            <div class="dest-layout-grid">
+                <!-- Left Sidebar Filters -->
+                <aside class="dest-sidebar-card">
+                    <!-- Search Packages -->
+                    <div class="filter-group">
+                        <h3 class="filter-title">Filter Packages</h3>
+                        <div class="search-input-wrap">
+                            <input type="text" id="sidebarSearchInput" placeholder="Search Packages..." class="sidebar-search-input">
+                            <i data-lucide="search" class="search-input-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="filter-divider"></div>
+
+                    <!-- Filter Destinations: Destination -->
+                    <div class="filter-group">
+                        <h4 class="filter-subtitle">Destination</h4>
+                        <div class="activity-filter-list">
+                            <label class="activity-checkbox-item">
+                                <input type="checkbox" name="destFilter" value="all" checked id="chkAllDests">
+                                <span class="custom-chk"></span>
+                                <span class="activity-label">All Destinations</span>
+                            </label>
+                            <label class="activity-checkbox-item">
+                                <input type="checkbox" name="destFilter" value="thailand" class="dest-cb">
+                                <span class="custom-chk"></span>
+                                <span class="activity-label">Thailand</span>
+                            </label>
+                            <label class="activity-checkbox-item">
+                                <input type="checkbox" name="destFilter" value="indonesia" class="dest-cb">
+                                <span class="custom-chk"></span>
+                                <span class="activity-label">Bali, Indonesia</span>
+                            </label>
+                            <label class="activity-checkbox-item">
+                                <input type="checkbox" name="destFilter" value="maldives" class="dest-cb">
+                                <span class="custom-chk"></span>
+                                <span class="activity-label">Maldives</span>
+                            </label>
+                            <label class="activity-checkbox-item">
+                                <input type="checkbox" name="destFilter" value="greece" class="dest-cb">
+                                <span class="custom-chk"></span>
+                                <span class="activity-label">Greece</span>
+                            </label>
+                            <label class="activity-checkbox-item">
+                                <input type="checkbox" name="destFilter" value="switzerland" class="dest-cb">
+                                <span class="custom-chk"></span>
+                                <span class="activity-label">Switzerland</span>
+                            </label>
+                            <label class="activity-checkbox-item">
+                                <input type="checkbox" name="destFilter" value="uae" class="dest-cb">
+                                <span class="custom-chk"></span>
+                                <span class="activity-label">Dubai, UAE</span>
+                            </label>
+                            <label class="activity-checkbox-item">
+                                <input type="checkbox" name="destFilter" value="turkey" class="dest-cb">
+                                <span class="custom-chk"></span>
+                                <span class="activity-label">Turkey</span>
+                            </label>
+                            <label class="activity-checkbox-item">
+                                <input type="checkbox" name="destFilter" value="singapore" class="dest-cb">
+                                <span class="custom-chk"></span>
+                                <span class="activity-label">Singapore</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-divider"></div>
+
+                    <!-- Duration Filter -->
+                    <div class="filter-group">
+                        <h4 class="filter-subtitle">Duration</h4>
+                        <div class="activity-filter-list">
+                            <label class="activity-checkbox-item">
+                                <input type="checkbox" name="durFilter" value="all" checked id="chkAllDurs">
+                                <span class="custom-chk"></span>
+                                <span class="activity-label">All Durations</span>
+                            </label>
+                            <label class="activity-checkbox-item">
+                                <input type="checkbox" name="durFilter" value="1-3" class="dur-cb">
+                                <span class="custom-chk"></span>
+                                <span class="activity-label">1 - 3 Days</span>
+                            </label>
+                            <label class="activity-checkbox-item">
+                                <input type="checkbox" name="durFilter" value="4-6" class="dur-cb">
+                                <span class="custom-chk"></span>
+                                <span class="activity-label">4 - 6 Days</span>
+                            </label>
+                            <label class="activity-checkbox-item">
+                                <input type="checkbox" name="durFilter" value="7-10" class="dur-cb">
+                                <span class="custom-chk"></span>
+                                <span class="activity-label">7 - 10 Days</span>
+                            </label>
+                            <label class="activity-checkbox-item">
+                                <input type="checkbox" name="durFilter" value="11" class="dur-cb">
+                                <span class="custom-chk"></span>
+                                <span class="activity-label">11+ Days</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-divider"></div>
+
+                    <!-- Price Range -->
+                    <div class="filter-group">
+                        <h4 class="filter-subtitle">Price Range</h4>
+                        <div class="price-slider-wrap">
+                            <div class="custom-range-slider">
+                                <input type="range" id="priceRange" min="100" max="5000" step="50" value="5000" class="range-input">
+                            </div>
+                            <div class="price-limits">
+                                <span>$100</span>
+                                <span>$5000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Apply Filters Button -->
+                    <button class="btn btn-primary btn-apply-filters" id="btnApplyFilters">Apply Filters</button>
+                </aside>
+
+                <!-- Right Cards Grid -->
+                <main class="dest-cards-container">
+                    <div class="dest-grid" id="packagesGrid">
+
+                        <!-- Card 1: Bali, Indonesia -->
+                        <div class="dest-card-item" data-continent="asia" data-dest="indonesia" data-duration="7" data-price="499" data-rating="4.8" data-categories="family,adventure,beach">
+                            <div class="dest-card-img-wrap">
+                                <img src="images/bali indonesia.webp" alt="Bali, Indonesia" class="dest-card-img">
+                                <span class="dest-duration-badge">7 Days/6 Nights</span>
+                            </div>
+                            <div class="dest-card-body">
+                                <div class="dest-card-header">
+                                    <h3 class="dest-card-title">Bali,Indonesia</h3>
+                                    <div class="dest-rating-badge">
+                                        <i data-lucide="star" class="star-icon"></i>
+                                        <span>4.8</span>
+                                    </div>
+                                </div>
+                                <div class="dest-card-loc">
+                                    <i data-lucide="map-pin" class="loc-icon"></i>
+                                    <span>Indonesia</span>
+                                </div>
+                                <p class="dest-card-desc">Beautiful beaches, rich culture and breathetaking landscapes.</p>
+                                <div class="dest-card-footer">
+                                    <span class="price-prefix">From</span>
+                                    <span class="dest-price-val">$499</span>
+                                    <span class="price-suffix">/Person</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Maldives -->
+                        <div class="dest-card-item" data-continent="asia" data-dest="maldives" data-duration="8" data-price="699" data-rating="4.9" data-categories="honeymoon,luxury,beach">
+                            <div class="dest-card-img-wrap">
+                                <img src="images/maldives.webp" alt="Maldives" class="dest-card-img">
+                                <span class="dest-duration-badge">8 Days/7 Nights</span>
+                            </div>
+                            <div class="dest-card-body">
+                                <div class="dest-card-header">
+                                    <h3 class="dest-card-title">Maldives</h3>
+                                    <div class="dest-rating-badge">
+                                        <i data-lucide="star" class="star-icon"></i>
+                                        <span>4.9</span>
+                                    </div>
+                                </div>
+                                <div class="dest-card-loc">
+                                    <i data-lucide="map-pin" class="loc-icon"></i>
+                                    <span>Maldives</span>
+                                </div>
+                                <p class="dest-card-desc">Crystal clear waters and luxury overwater villas.</p>
+                                <div class="dest-card-footer">
+                                    <span class="price-prefix">From</span>
+                                    <span class="dest-price-val">$699</span>
+                                    <span class="price-suffix">/Person</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Paris, France -->
+                        <div class="dest-card-item" data-continent="europe" data-dest="france" data-duration="5" data-price="799" data-rating="4.6" data-categories="honeymoon,family,luxury,city">
+                            <div class="dest-card-img-wrap">
+                                <img src="images/paris france.webp" alt="Paris, France" class="dest-card-img">
+                                <span class="dest-duration-badge">5 Days/4 Nights</span>
+                            </div>
+                            <div class="dest-card-body">
+                                <div class="dest-card-header">
+                                    <h3 class="dest-card-title">Paris,France</h3>
+                                    <div class="dest-rating-badge">
+                                        <i data-lucide="star" class="star-icon"></i>
+                                        <span>4.6</span>
+                                    </div>
+                                </div>
+                                <div class="dest-card-loc">
+                                    <i data-lucide="map-pin" class="loc-icon"></i>
+                                    <span>France</span>
+                                </div>
+                                <p class="dest-card-desc">The city of lights,arts,fashion and unforgettable moments.</p>
+                                <div class="dest-card-footer">
+                                    <span class="price-prefix">From</span>
+                                    <span class="dest-price-val">$799</span>
+                                    <span class="price-suffix">/Person</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Santorini, Greece -->
+                        <div class="dest-card-item" data-continent="europe" data-dest="greece" data-duration="4" data-price="899" data-rating="4.8" data-categories="honeymoon,beach,cruise">
+                            <div class="dest-card-img-wrap">
+                                <img src="images/greece gateway.webp" alt="Santorini, Greece" class="dest-card-img">
+                                <span class="dest-duration-badge">4 Days/3 Nights</span>
+                            </div>
+                            <div class="dest-card-body">
+                                <div class="dest-card-header">
+                                    <h3 class="dest-card-title">Santorini,Greece</h3>
+                                    <div class="dest-rating-badge">
+                                        <i data-lucide="star" class="star-icon"></i>
+                                        <span>4.8</span>
+                                    </div>
+                                </div>
+                                <div class="dest-card-loc">
+                                    <i data-lucide="map-pin" class="loc-icon"></i>
+                                    <span>Greece</span>
+                                </div>
+                                <p class="dest-card-desc">Stunning sunsets,whitewashed buildings and blue seas.</p>
+                                <div class="dest-card-footer">
+                                    <span class="price-prefix">From</span>
+                                    <span class="dest-price-val">$899</span>
+                                    <span class="price-suffix">/Person</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 5: Phuket, Thailand -->
+                        <div class="dest-card-item" data-continent="asia" data-dest="thailand" data-duration="6" data-price="599" data-rating="4.8" data-categories="family,adventure,beach,cruise">
+                            <div class="dest-card-img-wrap">
+                                <img src="images/phuket thailand.webp" alt="Phuket, Thailand" class="dest-card-img">
+                                <span class="dest-duration-badge">6 Days/5 Nights</span>
+                            </div>
+                            <div class="dest-card-body">
+                                <div class="dest-card-header">
+                                    <h3 class="dest-card-title">Phuket,Thailand</h3>
+                                    <div class="dest-rating-badge">
+                                        <i data-lucide="star" class="star-icon"></i>
+                                        <span>4.8</span>
+                                    </div>
+                                </div>
+                                <div class="dest-card-loc">
+                                    <i data-lucide="map-pin" class="loc-icon"></i>
+                                    <span>Thailand</span>
+                                </div>
+                                <p class="dest-card-desc">Tropical beaches,island tours and exciting whitetitle.</p>
+                                <div class="dest-card-footer">
+                                    <span class="price-prefix">From</span>
+                                    <span class="dest-price-val">$599</span>
+                                    <span class="price-suffix">/Person</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 6: Istanbul, Turkey -->
+                        <div class="dest-card-item" data-continent="europe" data-dest="turkey" data-duration="6" data-price="499" data-rating="4.8" data-categories="family,city">
+                            <div class="dest-card-img-wrap">
+                                <img src="images/turkey.webp" alt="Istanbul, Turkey" class="dest-card-img">
+                                <span class="dest-duration-badge">6 Days/5 Nights</span>
+                            </div>
+                            <div class="dest-card-body">
+                                <div class="dest-card-header">
+                                    <h3 class="dest-card-title">Istanbul,Turkey</h3>
+                                    <div class="dest-rating-badge">
+                                        <i data-lucide="star" class="star-icon"></i>
+                                        <span>4.8</span>
+                                    </div>
+                                </div>
+                                <div class="dest-card-loc">
+                                    <i data-lucide="map-pin" class="loc-icon"></i>
+                                    <span>Turkey</span>
+                                </div>
+                                <p class="dest-card-desc">Historic landmarks,culture and delicious cuisine.</p>
+                                <div class="dest-card-footer">
+                                    <span class="price-prefix">From</span>
+                                    <span class="dest-price-val">$499</span>
+                                    <span class="price-suffix">/Person</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 7: Dubai, UAE -->
+                        <div class="dest-card-item" data-continent="asia" data-dest="uae" data-duration="5" data-price="599" data-rating="4.8" data-categories="family,adventure,luxury,city">
+                            <div class="dest-card-img-wrap">
+                                <img src="images/uae dubai.webp" alt="Dubai, UAE" class="dest-card-img">
+                                <span class="dest-duration-badge">5 Days/4 Nights</span>
+                            </div>
+                            <div class="dest-card-body">
+                                <div class="dest-card-header">
+                                    <h3 class="dest-card-title">Dubai,UAE</h3>
+                                    <div class="dest-rating-badge">
+                                        <i data-lucide="star" class="star-icon"></i>
+                                        <span>4.8</span>
+                                    </div>
+                                </div>
+                                <div class="dest-card-loc">
+                                    <i data-lucide="map-pin" class="loc-icon"></i>
+                                    <span>UAE</span>
+                                </div>
+                                <p class="dest-card-desc">Experience luxury,adventure and futuristic attractions.</p>
+                                <div class="dest-card-footer">
+                                    <span class="price-prefix">From</span>
+                                    <span class="dest-price-val">$599</span>
+                                    <span class="price-suffix">/Person</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 8: Switzerland -->
+                        <div class="dest-card-item" data-continent="europe" data-dest="switzerland" data-duration="8" data-price="1099" data-rating="4.8" data-categories="honeymoon,adventure,luxury">
+                            <div class="dest-card-img-wrap">
+                                <img src="images/swizerland exlporer.webp" alt="Switzerland" class="dest-card-img">
+                                <span class="dest-duration-badge">8 Days/7 Nights</span>
+                            </div>
+                            <div class="dest-card-body">
+                                <div class="dest-card-header">
+                                    <h3 class="dest-card-title">Switzerland</h3>
+                                    <div class="dest-rating-badge">
+                                        <i data-lucide="star" class="star-icon"></i>
+                                        <span>4.8</span>
+                                    </div>
+                                </div>
+                                <div class="dest-card-loc">
+                                    <i data-lucide="map-pin" class="loc-icon"></i>
+                                    <span>Switzerland</span>
+                                </div>
+                                <p class="dest-card-desc">Stunning Alps, Scentric trains and charming villages.</p>
+                                <div class="dest-card-footer">
+                                    <span class="price-prefix">From</span>
+                                    <span class="dest-price-val">$1099</span>
+                                    <span class="price-suffix">/Person</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 9: Goa, India -->
+                        <div class="dest-card-item" data-continent="asia" data-dest="india" data-duration="4" data-price="399" data-rating="4.8" data-categories="family,adventure,beach">
+                            <div class="dest-card-img-wrap">
+                                <img src="images/goa.webp" alt="Goa, India" class="dest-card-img">
+                                <span class="dest-duration-badge">4 Days/3 Nights</span>
+                            </div>
+                            <div class="dest-card-body">
+                                <div class="dest-card-header">
+                                    <h3 class="dest-card-title">Goa,India</h3>
+                                    <div class="dest-rating-badge">
+                                        <i data-lucide="star" class="star-icon"></i>
+                                        <span>4.8</span>
+                                    </div>
+                                </div>
+                                <div class="dest-card-loc">
+                                    <i data-lucide="map-pin" class="loc-icon"></i>
+                                    <span>India</span>
+                                </div>
+                                <p class="dest-card-desc">Golden beaches,vibrant nighttitle and laid back vibes.</p>
+                                <div class="dest-card-footer">
+                                    <span class="price-prefix">From</span>
+                                    <span class="dest-price-val">$399</span>
+                                    <span class="price-suffix">/Person</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer-new">
+        <div class="container footer-new-grid">
+            <!-- Brand Column -->
+            <div class="footer-col footer-brand-col">
+                <div class="brand-logo">
+                    <img src="images/flight logo.webp" alt="Stackly Travels Logo" class="logo-img">
+                    <div class="logo-text">
+                        <span class="brand-name white">Stackly</span>
+                        <span class="brand-subtext">TRAVELS</span>
+                    </div>
+                </div>
+                <p class="footer-desc">Your trusted travel partner for unforgettable journeys around the world.</p>
+                <div class="social-icons footer-socials">
+                    <a href="404.html" class="social-icon facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                    </a>
+                    <a href="404.html" class="social-icon linkedin">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                    </a>
+                    <a href="404.html" class="social-icon twitter">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
+                    </a>
+                    <a href="404.html" class="social-icon instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-col footer-links-col">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="destinations.html">Destinations</a>
+                <a href="packages.html">Packages</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+
+            <!-- Top Destinations -->
+            <div class="footer-col footer-links-col">
+                <h4>Top Destinations</h4>
+                <a href="destinations.html">Bali, Indonesia</a>
+                <a href="destinations.html">Maldives</a>
+                <a href="destinations.html">Dubai,UAE</a>
+                <a href="destinations.html">Switzerland</a>
+                <a href="destinations.html">Paris,France</a>
+            </div>
+
+            <!-- Packages -->
+            <div class="footer-col footer-links-col">
+                <h4>Packages</h4>
+                <a href="packages.html">Honeymoon Packages</a>
+                <a href="packages.html">Family Packages</a>
+                <a href="packages.html">Adventure Packages</a>
+                <a href="packages.html">Luxary Packages</a>
+                <a href="packages.html">Group Packages</a>
+            </div>
+
+            <!-- Support -->
+            <div class="footer-col footer-links-col">
+                <h4>Support</h4>
+                <a href="404.html">FAQs</a>
+                <a href="404.html">Terms & Conditions</a>
+                <a href="404.html">Privacy Policy</a>
+                <a href="404.html">Refund Policy</a>
+                <a href="404.html">Travel Insurance</a>
+            </div>
+
+            <!-- Contact Us -->
+            <div class="footer-col footer-links-col contact-col">
+                <h4>Contact Us</h4>
+                <div class="fc-item">
+                    <i data-lucide="phone"></i>
+                    <span>+91 7010792745</span>
+                </div>
+                <div class="fc-item">
+                    <i data-lucide="mail"></i>
+                    <span>info@stackly.com</span>
+                </div>
+                <div class="fc-item">
+                    <i data-lucide="map-pin"></i>
+                    <span>Tamilnadu<br>Saleem - 636008</span>
+                </div>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="footer-col footer-newsletter-col">
+                <h4>Get Exclusive Travel Deals</h4>
+                <p>Subscribe to get the latest offers and travel inspiration.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter Your Email" required>
+                    <button type="submit" class="btn-subscribe">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

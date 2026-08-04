@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 Page Not Found - Stackly Travels</title>
+    <meta name="description" content="The page you are looking for doesn't exist or has been moved.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Yellowtail&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="error-body-page">
+
+    <!-- Preloader -->
+    <div class="loader-container" id="pageLoader">
+        <div class="wind-line wind-1"></div>
+        <div class="wind-line wind-2"></div>
+        <div class="wind-line wind-3"></div>
+        <div class="wind-line wind-4"></div>
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="bird-wrapper">
+            <svg class="bird-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 44.5 35 L 6 58 C 4.5 59, 4.5 61, 7 61 L 44.5 50 Z" fill="var(--bal-bird-secondary)"/>
+                <path d="M 55.5 35 L 94 58 C 95.5 59, 95.5 61, 93 61 L 55.5 50 Z" fill="var(--bal-bird-secondary)"/>
+                <rect x="25" y="44" width="5" height="12" rx="2.5" fill="var(--bal-bird-highlight)"/>
+                <rect x="70" y="44" width="5" height="12" rx="2.5" fill="var(--bal-bird-highlight)"/>
+                <path d="M 44.5 75 L 22 86 C 21 86.5, 21 88, 23 88 L 44.5 82 Z" fill="var(--bal-bird-secondary)"/>
+                <path d="M 55.5 75 L 78 86 C 79 86.5, 79 88, 77 88 L 55.5 82 Z" fill="var(--bal-bird-secondary)"/>
+                <path d="M 50 10 C 53 10, 55.5 14, 55.5 22 L 55.5 75 C 55.5 84, 53 90, 50 90 C 47 90, 44.5 84, 44.5 75 L 44.5 22 C 44.5 14, 47 10, 50 10 Z" fill="var(--bal-bird-primary)"/>
+                <path d="M 47.5 22 Q 50 19, 52.5 22 Q 50 25, 47.5 22 Z" fill="var(--bal-bird-highlight)"/>
+                <path d="M 50 70 L 48.5 88 L 51.5 88 Z" fill="var(--bal-bird-highlight)"/>
+            </svg>
+        </div>
+        <div class="loading-text">Loading...</div>
+    </div>
+
+    <!-- Main Section: 404 Error Display -->
+    <section class="error-section">
+        <div class="container error-container">
+            <!-- Giant 404 Text -->
+            <h1 class="error-code">404</h1>
+            <h2 class="error-title">Oops! Page not found</h2>
+            <p class="error-desc">The page your looking for doesn't exist<br>or has been moved.</p>
+            <a href="index.html" class="btn btn-navy-solid btn-go-home">Go to Home</a>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stackly Travels - Admin Portal</title>
+    <meta name="description" content="Admin Portal for Stackly Travels management system.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dashboard-body">
+
+    <div class="dashboard-container">
+        <!-- Sidebar Overlay (Mobile) -->
+        <div class="dash-overlay" id="dashOverlay"></div>
+
+        <!-- Left Sidebar -->
+        <aside class="dash-sidebar" id="dashSidebar">
+            <!-- Brand Logo Header -->
+            <a href="index.html" class="dash-brand">
+                <div class="brand-icon-wrapper">
+                    <img src="images/flight logo.webp" alt="Stackly Travels Logo" class="brand-icon-img">
+                </div>
+                <div class="brand-title">
+                    Stackly
+                    <span>TRAVELS</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="dash-nav">
+                <button class="dash-nav-item active" data-target="dashboardView">
+                    <i data-lucide="layout-grid"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="dash-nav-item" data-target="bookingsView">
+                    <i data-lucide="calendar"></i>
+                    <span>Bookings</span>
+                </button>
+                <button class="dash-nav-item" data-target="tripsView">
+                    <i data-lucide="briefcase"></i>
+                    <span>Trips</span>
+                </button>
+                <button class="dash-nav-item" data-target="destinationsView">
+                    <i data-lucide="map-pin"></i>
+                    <span>Destinations</span>
+                </button>
+                <button class="dash-nav-item" data-target="packagesView">
+                    <i data-lucide="package"></i>
+                    <span>Packages</span>
+                </button>
+                <button class="dash-nav-item" data-target="profileView">
+                    <i data-lucide="user"></i>
+                    <span>Profile</span>
+                </button>
+                <button class="dash-nav-item" data-target="settingsView">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </button>
+                <a href="index.html" class="dash-nav-item">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+
+            <!-- Left Sidebar Promo Card -->
+            <div class="sidebar-promo-card">
+                <img src="images/login image.webp" alt="Explore The World" class="sidebar-promo-bg">
+                <div class="sidebar-promo-overlay"></div>
+                <div class="sidebar-promo-content">
+                    <h3 class="sidebar-promo-title">It's time to explore the world</h3>
+                    <p class="sidebar-promo-desc">Find the best places and enjoy your journey with stackly.</p>
+                    <button class="sidebar-promo-btn" onclick="switchTab('packagesView')">Explore Now</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="dash-main">
+            <!-- Top Header -->
+            <header class="dash-header">
+                <div class="header-left">
+                    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <div class="header-greeting">
+                        <h1 id="headerGreetingTitle">Hello,Admin !</h1>
+                        <p>Ready for your next adventure?</p>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <!-- Notification Bell -->
+                    <button class="header-icon-btn" title="Notifications" onclick="window.location.href='404.html'">
+                        <i data-lucide="bell"></i>
+                        <span class="notification-badge"></span>
+                    </button>
+
+                    <!-- User Profile Dropdown -->
+                    <div class="user-dropdown-container">
+                        <button class="user-profile-btn" id="userProfileBtn">
+                            <div class="user-avatar-circle">
+                                <i data-lucide="user"></i>
+                            </div>
+                            <span class="user-role-text">
+                                Admin
+                                <i data-lucide="chevron-down"></i>
+                            </span>
+                        </button>
+                        <div class="dropdown-menu" id="profileDropdown">
+                            
+                            <button class="dropdown-item" onclick="switchTab('profileView')">
+                                <i data-lucide="user-check"></i>
+                                <span>Admin Profile</span>
+                            </button>
+                            <button class="dropdown-item" onclick="switchTab('settingsView')">
+                                <i data-lucide="settings"></i>
+                                <span>System Settings</span>
+                            </button>
+                            <div class="dropdown-divider"></div>
+                            <a href="index.html" class="dropdown-item">
+                                <i data-lucide="log-out"></i>
+                                <span>Log Out</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Body Content -->
+            <div class="dash-content">
+                
+                <!-- ==========================================
+                     TAB 1: Dashboard Home
+                     ========================================== -->
+                <div class="dash-tab-content active-tab" id="dashboardView">
+                    <!-- Stat Cards Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon blue"><i data-lucide="calendar"></i></div>
+                                <div class="stat-info">
+                                    <span class="stat-title">Total Bookings</span>
+                                    <span class="stat-value">1,245</span>
+                                </div>
+                            </div>
+                            <button class="stat-link blue" onclick="switchTab('bookingsView')">
+                                View all bookings <i data-lucide="arrow-right"></i>
+                            </button>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon green"><i data-lucide="briefcase"></i></div>
+                                <div class="stat-info">
+                                    <span class="stat-title">Upcoming Trips</span>
+                                    <span class="stat-value">45</span>
+                                </div>
+                            </div>
+                            <button class="stat-link green" onclick="switchTab('tripsView')">
+                                View all trips <i data-lucide="arrow-right"></i>
+                            </button>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon orange"><i data-lucide="plane"></i></div>
+                                <div class="stat-info">
+                                    <span class="stat-title">Total Users</span>
+                                    <span class="stat-value">320</span>
+                                </div>
+                            </div>
+                            <button class="stat-link orange" onclick="window.location.href='404.html'">
+                                View all users <i data-lucide="arrow-right"></i>
+                            </button>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon purple"><i data-lucide="dollar-sign"></i></div>
+                                <div class="stat-info">
+                                    <span class="stat-title">Total Revenue</span>
+                                    <span class="stat-value">$28,450</span>
+                                </div>
+                            </div>
+                            <button class="stat-link purple" onclick="window.location.href='404.html'">
+                                View reports <i data-lucide="arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Main Grid -->
+                    <div class="admin-grid-layout">
+                        <!-- Recent Bookings -->
+                        <div class="card-box">
+                            <div class="card-box-header">
+                                <h2 class="card-box-title">Recent Bookings</h2>
+                                <button class="card-box-link" onclick="switchTab('bookingsView')">View All</button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="dash-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Booking ID</th>
+                                            <th>Customer</th>
+                                            <th>Package</th>
+                                            <th>Date</th>
+                                            <th>Status</th>
+                                            <th>Amout</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>#BK0001</td>
+                                            <td>User 01</td>
+                                            <td>Bali</td>
+                                            <td>30 Jul,2026</td>
+                                            <td><span class="badge badge-confirmed">Confirmed</span></td>
+                                            <td>$890</td>
+                                        </tr>
+                                        <tr>
+                                            <td>#BK0002</td>
+                                            <td>User 02</td>
+                                            <td>Maldives</td>
+                                            <td>29 Jul,2026</td>
+                                            <td><span class="badge badge-pending">Pending</span></td>
+                                            <td>$1,240</td>
+                                        </tr>
+                                        <tr>
+                                            <td>#BK0003</td>
+                                            <td>User 03</td>
+                                            <td>Dubai</td>
+                                            <td>28 Jul,2026</td>
+                                            <td><span class="badge badge-confirmed">Confirmed</span></td>
+                                            <td>$650</td>
+                                        </tr>
+                                        <tr>
+                                            <td>#BK0004</td>
+                                            <td>User 04</td>
+                                            <td>Switzerland</td>
+                                            <td>27 Jul,2026</td>
+                                            <td><span class="badge badge-cancelled">Cancelled</span></td>
+                                            <td>$1,450</td>
+                                        </tr>
+                                        <tr>
+                                            <td>#BK0005</td>
+                                            <td>User 05</td>
+                                            <td>Singapore</td>
+                                            <td>26 Jul,2026</td>
+                                            <td><span class="badge badge-confirmed">Confirmed</span></td>
+                                            <td>$1,100</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Right Stack -->
+                        <div class="right-stack">
+                            <div class="card-box">
+                                <div class="card-box-header" style="margin-bottom: 14px;">
+                                    <h2 class="card-box-title">Quick Actions</h2>
+                                </div>
+                                <div class="quick-actions-list">
+                                    <button class="action-item" onclick="switchTab('packagesView')">
+                                        <div class="action-icon blue"><i data-lucide="plane-takeoff"></i></div>
+                                        <span>Add New Package</span>
+                                    </button>
+                                    <button class="action-item" onclick="switchTab('destinationsView')">
+                                        <div class="action-icon green"><i data-lucide="map-pin"></i></div>
+                                        <span>Add New Destination</span>
+                                    </button>
+                                    <button class="action-item" onclick="window.location.href='404.html'">
+                                        <div class="action-icon purple"><i data-lucide="users"></i></div>
+                                        <span>View All Users</span>
+                                    </button>
+                                    <button class="action-item" onclick="window.location.href='404.html'">
+                                        <div class="action-icon orange"><i data-lucide="headphone-off"></i></div>
+                                        <span>Generate Report</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="card-box">
+                                <div class="chart-container">
+                                    <div class="donut-chart-wrapper">
+                                        <svg viewBox="0 0 42 42" class="donut-svg">
+                                            <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#f1f5f9" stroke-width="6"></circle>
+                                            <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#3b82f6" stroke-width="6" stroke-dasharray="60 40" stroke-dashoffset="25"></circle>
+                                            <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#f97316" stroke-width="6" stroke-dasharray="20 80" stroke-dashoffset="-35"></circle>
+                                            <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#ef4444" stroke-width="6" stroke-dasharray="10 90" stroke-dashoffset="-55"></circle>
+                                            <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#10b981" stroke-width="6" stroke-dasharray="10 90" stroke-dashoffset="-65"></circle>
+                                        </svg>
+                                    </div>
+                                    <div class="donut-legend-list">
+                                        <div class="legend-item"><span class="legend-dot blue"></span><span>Confirmed (60% , 747)</span></div>
+                                        <div class="legend-item"><span class="legend-dot orange"></span><span>Pending (20% , 249)</span></div>
+                                        <div class="legend-item"><span class="legend-dot red"></span><span>Cancelled (10% , 125)</span></div>
+                                        <div class="legend-item"><span class="legend-dot green"></span><span>Refunded (10% , 124)</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                     TAB 2: Bookings Management (Expanded)
+                     ========================================== -->
+                <div class="dash-tab-content" id="bookingsView">
+                    <div class="view-header">
+                        <h2 class="view-title">Manage Bookings</h2>
+                        <div class="view-actions">
+                            <button class="btn-primary-dash" onclick="window.location.href='404.html'">
+                                <i data-lucide="download"></i> Export CSV
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Summary Chips -->
+                    <div class="stats-grid">
+                        <div class="stat-card" style="padding: 16px;">
+                            <span class="stat-title">Total Processed</span>
+                            <span class="stat-value" style="font-size: 1.4rem;">1,245</span>
+                        </div>
+                        <div class="stat-card" style="padding: 16px;">
+                            <span class="stat-title">Confirmed</span>
+                            <span class="stat-value" style="font-size: 1.4rem; color: #059669;">747</span>
+                        </div>
+                        <div class="stat-card" style="padding: 16px;">
+                            <span class="stat-title">Pending Action</span>
+                            <span class="stat-value" style="font-size: 1.4rem; color: #d97706;">249</span>
+                        </div>
+                        <div class="stat-card" style="padding: 16px;">
+                            <span class="stat-title">Cancelled</span>
+                            <span class="stat-value" style="font-size: 1.4rem; color: #dc2626;">125</span>
+                        </div>
+                    </div>
+
+                    <div class="filters-bar">
+                        <div class="search-input-wrap">
+                            <i data-lucide="search"></i>
+                            <input type="text" placeholder="Search by customer, booking ID, destination, or payment method..." oninput="filterBookingsTable(this.value)">
+                        </div>
+                        <select class="filter-select" onchange="filterBookingsByStatus(this.value)">
+                            <option value="all">All Statuses</option>
+                            <option value="Confirmed">Confirmed</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+
+                    <div class="card-box">
+                        <div class="table-responsive">
+                            <table class="dash-table" id="adminBookingsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Booking ID</th>
+                                        <th>Customer Info</th>
+                                        <th>Destination</th>
+                                        <th>Trip Dates</th>
+                                        <th>Payment</th>
+                                        <th>Status</th>
+                                        <th>Total</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr data-status="Confirmed">
+                                        <td>#BK0001</td>
+                                        <td><strong>User 01</strong><br><small style="color:var(--dash-text-muted);">user01@gmail.com</small></td>
+                                        <td>Bali, Indonesia</td>
+                                        <td>30 Jul - 05 Aug, 2026</td>
+                                        <td><span class="badge-pay">Credit Card</span></td>
+                                        <td><span class="badge badge-confirmed">Confirmed</span></td>
+                                        <td>$890</td>
+                                        <td>
+                                            <button class="table-action-btn" title="Approve" onclick="window.location.href='404.html'"><i data-lucide="check"></i></button>
+                                            <button class="table-action-btn" title="Print Invoice" onclick="window.location.href='404.html'"><i data-lucide="printer"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr data-status="Pending">
+                                        <td>#BK0002</td>
+                                        <td><strong>User 02</strong><br><small style="color:var(--dash-text-muted);">user02@gmail.com</small></td>
+                                        <td>Maldives Escape</td>
+                                        <td>29 Jul - 04 Aug, 2026</td>
+                                        <td><span class="badge-pay">PayPal</span></td>
+                                        <td><span class="badge badge-pending">Pending</span></td>
+                                        <td>$1,240</td>
+                                        <td>
+                                            <button class="table-action-btn" title="Approve" onclick="window.location.href='404.html'"><i data-lucide="check"></i></button>
+                                            <button class="table-action-btn" title="Reject" onclick="window.location.href='404.html'"><i data-lucide="x"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr data-status="Confirmed">
+                                        <td>#BK0003</td>
+                                        <td><strong>User 03</strong><br><small style="color:var(--dash-text-muted);">user03@gmail.com</small></td>
+                                        <td>Dubai, UAE</td>
+                                        <td>28 Jul - 02 Aug, 2026</td>
+                                        <td><span class="badge-pay">Apple Pay</span></td>
+                                        <td><span class="badge badge-confirmed">Confirmed</span></td>
+                                        <td>$650</td>
+                                        <td>
+                                            <button class="table-action-btn" title="Print Invoice" onclick="window.location.href='404.html'"><i data-lucide="printer"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr data-status="Cancelled">
+                                        <td>#BK0004</td>
+                                        <td><strong>User 04</strong><br><small style="color:var(--dash-text-muted);">user04@gmail.com</small></td>
+                                        <td>Switzerland Alps</td>
+                                        <td>27 Jul - 03 Aug, 2026</td>
+                                        <td><span class="badge-pay">Wire Transfer</span></td>
+                                        <td><span class="badge badge-cancelled">Cancelled</span></td>
+                                        <td>$1,450</td>
+                                        <td>
+                                            <button class="table-action-btn" title="Process Refund" onclick="window.location.href='404.html'"><i data-lucide="rotate-ccw"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr data-status="Confirmed">
+                                        <td>#BK0005</td>
+                                        <td><strong>User 05</strong><br><small style="color:var(--dash-text-muted);">user05@gmail.com</small></td>
+                                        <td>Singapore Gateway</td>
+                                        <td>26 Jul - 30 Jul, 2026</td>
+                                        <td><span class="badge-pay">Credit Card</span></td>
+                                        <td><span class="badge badge-confirmed">Confirmed</span></td>
+                                        <td>$1,100</td>
+                                        <td>
+                                            <button class="table-action-btn" title="Print Invoice" onclick="window.location.href='404.html'"><i data-lucide="printer"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr data-status="Confirmed">
+                                        <td>#BK0006</td>
+                                        <td><strong>User 06</strong><br><small style="color:var(--dash-text-muted);">user06@gmail.com</small></td>
+                                        <td>Tokyo Skyline</td>
+                                        <td>15 Aug - 22 Aug, 2026</td>
+                                        <td><span class="badge-pay">Google Pay</span></td>
+                                        <td><span class="badge badge-confirmed">Confirmed</span></td>
+                                        <td>$980</td>
+                                        <td>
+                                            <button class="table-action-btn" title="Print Invoice" onclick="window.location.href='404.html'"><i data-lucide="printer"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                     TAB 3: Trips Management (Expanded)
+                     ========================================== -->
+                <div class="dash-tab-content" id="tripsView">
+                    <div class="view-header">
+                        <h2 class="view-title">Manage Scheduled Trips</h2>
+                        <button class="btn-primary-dash" onclick="window.location.href='404.html'">
+                            <i data-lucide="plus"></i> Add New Trip
+                        </button>
+                    </div>
+
+                    <div class="filters-bar">
+                        <div class="search-input-wrap">
+                            <i data-lucide="search"></i>
+                            <input type="text" placeholder="Search trip logs, categories, assigned guides...">
+                        </div>
+                        <select class="filter-select">
+                            <option>All Categories</option>
+                            <option>Adventure</option>
+                            <option>Honeymoon</option>
+                            <option>Luxury</option>
+                            <option>Family</option>
+                        </select>
+                    </div>
+
+                    <div class="card-box">
+                        <div class="table-responsive">
+                            <table class="dash-table">
+                                <thead>
+                                    <tr>
+                                        <th>Trip & Category</th>
+                                        <th>Destination</th>
+                                        <th>Schedule Dates</th>
+                                        <th>Tour Guide</th>
+                                        <th>Seat Capacity</th>
+                                        <th>Price</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Bali Sunset Adventure</strong><br><span class="badge-pay">Adventure</span></td>
+                                        <td>Bali, Indonesia</td>
+                                        <td>15 Aug - 22 Aug, 2026</td>
+                                        <td>Wayan S.</td>
+                                        <td style="min-width: 140px;">
+                                            18 / 25 seats
+                                            <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width: 72%;"></div></div>
+                                        </td>
+                                        <td>$890</td>
+                                        <td><span class="badge badge-confirmed">Active</span></td>
+                                        <td>
+                                            <button class="table-action-btn" onclick="window.location.href='404.html'"><i data-lucide="edit"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Alpine Chalet Explorer</strong><br><span class="badge-pay">Luxury</span></td>
+                                        <td>Switzerland</td>
+                                        <td>10 Sep - 18 Sep, 2026</td>
+                                        <td>Hans M.</td>
+                                        <td style="min-width: 140px;">
+                                            12 / 15 seats
+                                            <div class="progress-bar-wrap"><div class="progress-bar-fill green" style="width: 80%;"></div></div>
+                                        </td>
+                                        <td>$1,450</td>
+                                        <td><span class="badge badge-confirmed">Active</span></td>
+                                        <td>
+                                            <button class="table-action-btn" onclick="window.location.href='404.html'"><i data-lucide="edit"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Santorini Romantic Getaway</strong><br><span class="badge-pay">Honeymoon</span></td>
+                                        <td>Greece</td>
+                                        <td>01 Oct - 08 Oct, 2026</td>
+                                        <td>Eleni P.</td>
+                                        <td style="min-width: 140px;">
+                                            20 / 20 seats
+                                            <div class="progress-bar-wrap"><div class="progress-bar-fill orange" style="width: 100%;"></div></div>
+                                        </td>
+                                        <td>$950</td>
+                                        <td><span class="badge badge-pending">Sold Out</span></td>
+                                        <td>
+                                            <button class="table-action-btn" onclick="window.location.href='404.html'"><i data-lucide="edit"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Tokyo Modern Culture</strong><br><span class="badge-pay">Cultural</span></td>
+                                        <td>Tokyo, Japan</td>
+                                        <td>20 Oct - 27 Oct, 2026</td>
+                                        <td>Kenji T.</td>
+                                        <td style="min-width: 140px;">
+                                            14 / 30 seats
+                                            <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width: 46%;"></div></div>
+                                        </td>
+                                        <td>$980</td>
+                                        <td><span class="badge badge-confirmed">Active</span></td>
+                                        <td>
+                                            <button class="table-action-btn" onclick="window.location.href='404.html'"><i data-lucide="edit"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                     TAB 4: Destinations Management (Expanded Grid)
+                     ========================================== -->
+                <div class="dash-tab-content" id="destinationsView">
+                    <div class="view-header">
+                        <h2 class="view-title">Manage Destinations Catalog</h2>
+                        <button class="btn-primary-dash" onclick="window.location.href='404.html'">
+                            <i data-lucide="plus"></i> Add Destination
+                        </button>
+                    </div>
+
+                    <!-- Destination Cards Grid (6 Local Webp Destinations) -->
+                    <div class="dest-grid">
+                        <!-- Card 1 -->
+                        <div class="dest-card">
+                            <div class="dest-img-wrap">
+                                <img src="images/bali indonesia.webp" alt="Bali, Indonesia" class="dest-img">
+                                <span class="dest-tag">Indonesia</span>
+                            </div>
+                            <div class="dest-body">
+                                <h3 class="dest-card-title">Bali Paradise Beach</h3>
+                                <div class="dest-meta">
+                                    <span class="dest-rating"><i data-lucide="star" style="width:14px; height:14px; fill:currentColor;"></i> 4.8</span>
+                                    <span>32 Active Bookings</span>
+                                </div>
+                                <p class="dest-desc">Breathtaking volcanic mountains, iconic rice paddies, and coral reefs await.</p>
+                                <div class="feature-tags-list">
+                                    <span class="feature-pill">Surfing</span>
+                                    <span class="feature-pill">Temples</span>
+                                    <span class="feature-pill">Spa</span>
+                                </div>
+                                <div class="dest-footer">
+                                    <span class="dest-price">$890 <span>/ person</span></span>
+                                    <button class="table-action-btn" onclick="window.location.href='404.html'"><i data-lucide="edit"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="dest-card">
+                            <div class="dest-img-wrap">
+                                <img src="images/uae dubai.webp" alt="Dubai City" class="dest-img">
+                                <span class="dest-tag">UAE</span>
+                            </div>
+                            <div class="dest-body">
+                                <h3 class="dest-card-title">Dubai Skyline & Desert</h3>
+                                <div class="dest-meta">
+                                    <span class="dest-rating"><i data-lucide="star" style="width:14px; height:14px; fill:currentColor;"></i> 4.7</span>
+                                    <span>24 Active Bookings</span>
+                                </div>
+                                <p class="dest-desc">Ultramodern architecture, desert safaris, and luxury shopping centers.</p>
+                                <div class="feature-tags-list">
+                                    <span class="feature-pill">Burj Khalifa</span>
+                                    <span class="feature-pill">Safari</span>
+                                </div>
+                                <div class="dest-footer">
+                                    <span class="dest-price">$650 <span>/ person</span></span>
+                                    <button class="table-action-btn" onclick="window.location.href='404.html'"><i data-lucide="edit"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="dest-card">
+                            <div class="dest-img-wrap">
+                                <img src="images/greece gateway.webp" alt="Santorini" class="dest-img">
+                                <span class="dest-tag">Greece</span>
+                            </div>
+                            <div class="dest-body">
+                                <h3 class="dest-card-title">Santorini Aegean Escape</h3>
+                                <div class="dest-meta">
+                                    <span class="dest-rating"><i data-lucide="star" style="width:14px; height:14px; fill:currentColor;"></i> 4.9</span>
+                                    <span>48 Active Bookings</span>
+                                </div>
+                                <p class="dest-desc">White-walled houses overlooking Santorini's deep blue volcanic caldera.</p>
+                                <div class="feature-tags-list">
+                                    <span class="feature-pill">Sunset Cruise</span>
+                                    <span class="feature-pill">Winery</span>
+                                </div>
+                                <div class="dest-footer">
+                                    <span class="dest-price">$950 <span>/ person</span></span>
+                                    <button class="table-action-btn" onclick="window.location.href='404.html'"><i data-lucide="edit"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4 -->
+                        <div class="dest-card">
+                            <div class="dest-img-wrap">
+                                <img src="images/tokyo japan.webp" alt="Tokyo Japan" class="dest-img">
+                                <span class="dest-tag">Japan</span>
+                            </div>
+                            <div class="dest-body">
+                                <h3 class="dest-card-title">Tokyo Modern Culture</h3>
+                                <div class="dest-meta">
+                                    <span class="dest-rating"><i data-lucide="star" style="width:14px; height:14px; fill:currentColor;"></i> 4.9</span>
+                                    <span>19 Active Bookings</span>
+                                </div>
+                                <p class="dest-desc">Neon-lit skyscrapers, Mount Fuji tours, and traditional tea ceremony houses.</p>
+                                <div class="feature-tags-list">
+                                    <span class="feature-pill">Bullet Train</span>
+                                    <span class="feature-pill">Shibuya</span>
+                                </div>
+                                <div class="dest-footer">
+                                    <span class="dest-price">$980 <span>/ person</span></span>
+                                    <button class="table-action-btn" onclick="window.location.href='404.html'"><i data-lucide="edit"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 5 -->
+                        <div class="dest-card">
+                            <div class="dest-img-wrap">
+                                <img src="images/phuket thailand.webp" alt="Phuket Beach" class="dest-img">
+                                <span class="dest-tag">Thailand</span>
+                            </div>
+                            <div class="dest-body">
+                                <h3 class="dest-card-title">Phuket Island Escape</h3>
+                                <div class="dest-meta">
+                                    <span class="dest-rating"><i data-lucide="star" style="width:14px; height:14px; fill:currentColor;"></i> 4.7</span>
+                                    <span>15 Active Bookings</span>
+                                </div>
+                                <p class="dest-desc">Pristine white sand shorelines, Phi Phi island hopping, and exotic food markets.</p>
+                                <div class="feature-tags-list">
+                                    <span class="feature-pill">Island Hopping</span>
+                                    <span class="feature-pill">Resort</span>
+                                </div>
+                                <div class="dest-footer">
+                                    <span class="dest-price">$620 <span>/ person</span></span>
+                                    <button class="table-action-btn" onclick="window.location.href='404.html'"><i data-lucide="edit"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 6 -->
+                        <div class="dest-card">
+                            <div class="dest-img-wrap">
+                                <img src="images/new york usa.webp" alt="New York City" class="dest-img">
+                                <span class="dest-tag">USA</span>
+                            </div>
+                            <div class="dest-body">
+                                <h3 class="dest-card-title">New York Explorer</h3>
+                                <div class="dest-meta">
+                                    <span class="dest-rating"><i data-lucide="star" style="width:14px; height:14px; fill:currentColor;"></i> 4.8</span>
+                                    <span>28 Active Bookings</span>
+                                </div>
+                                <p class="dest-desc">Iconic Manhattan cityscape, Broadway theater shows, and Central Park walks.</p>
+                                <div class="feature-tags-list">
+                                    <span class="feature-pill">Broadway</span>
+                                    <span class="feature-pill">Times Square</span>
+                                </div>
+                                <div class="dest-footer">
+                                    <span class="dest-price">$1,100 <span>/ person</span></span>
+                                    <button class="table-action-btn" onclick="window.location.href='404.html'"><i data-lucide="edit"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                     TAB 5: Packages Management (Expanded)
+                     ========================================== -->
+                <div class="dash-tab-content" id="packagesView">
+                    <div class="view-header">
+                        <h2 class="view-title">Travel Package Offers</h2>
+                        <button class="btn-primary-dash" onclick="window.location.href='404.html'">
+                            <i data-lucide="plus"></i> Add Package
+                        </button>
+                    </div>
+
+                    <div class="dest-grid">
+                        <!-- Package 1 -->
+                        <div class="dest-card">
+                            <div class="dest-img-wrap">
+                                <img src="images/maldives escape.webp" alt="Maldives Resort" class="dest-img">
+                                <span class="dest-tag">Ultra Luxury</span>
+                            </div>
+                            <div class="dest-body">
+                                <h3 class="dest-card-title">Maldives Overwater Sanctuary</h3>
+                                <div class="dest-meta">
+                                    <span>7 Days / 6 Nights</span>
+                                    <span class="dest-rating"><i data-lucide="star" style="width:14px; height:14px; fill:currentColor;"></i> 5.0</span>
+                                </div>
+                                <p class="dest-desc">Includes luxury water villa, private infinity pool, and gourmet dining.</p>
+                                <ul style="font-size: 0.82rem; color: var(--dash-text-muted); margin: 8px 0 14px 18px;">
+                                    <li>Flight Tickets Included ✈️</li>
+                                    <li>5 Star All-Inclusive Dining 🥐</li>
+                                    <li>Free Sunset Yacht Cruise ⛵</li>
+                                </ul>
+                                <div class="dest-footer">
+                                    <span class="dest-price">$1,240 <span>/ package</span></span>
+                                    <button class="table-action-btn" onclick="window.location.href='404.html'"><i data-lucide="edit"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Package 2 -->
+                        <div class="dest-card">
+                            <div class="dest-img-wrap">
+                                <img src="images/swizerland exlporer.webp" alt="Swiss Chalet" class="dest-img">
+                                <span class="dest-tag">Alpine Special</span>
+                            </div>
+                            <div class="dest-body">
+                                <h3 class="dest-card-title">Swiss Alps Chalet Trek</h3>
+                                <div class="dest-meta">
+                                    <span>8 Days / 7 Nights</span>
+                                    <span class="dest-rating"><i data-lucide="star" style="width:14px; height:14px; fill:currentColor;"></i> 4.9</span>
+                                </div>
+                                <p class="dest-desc">Includes mountain cable car tour, alpine resort housing, and ski passes.</p>
+                                <ul style="font-size: 0.82rem; color: var(--dash-text-muted); margin: 8px 0 14px 18px;">
+                                    <li>Ski Equipment Rental 🎿</li>
+                                    <li>Jungfraujoch Train Pass 🚂</li>
+                                    <li>Daily Spa & Wellness ♨️</li>
+                                </ul>
+                                <div class="dest-footer">
+                                    <span class="dest-price">$1,450 <span>/ package</span></span>
+                                    <button class="table-action-btn" onclick="window.location.href='404.html'"><i data-lucide="edit"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Package 3 -->
+                        <div class="dest-card">
+                            <div class="dest-img-wrap">
+                                <img src="images/paris france.webp" alt="Paris Eiffel" class="dest-img">
+                                <span class="dest-tag">Romance</span>
+                            </div>
+                            <div class="dest-body">
+                                <h3 class="dest-card-title">Paris City of Lights</h3>
+                                <div class="dest-meta">
+                                    <span>6 Days / 5 Nights</span>
+                                    <span class="dest-rating"><i data-lucide="star" style="width:14px; height:14px; fill:currentColor;"></i> 4.8</span>
+                                </div>
+                                <p class="dest-desc">Louvre museum fast-track tickets, Seine river boat dinner, and Eiffel Tower suite.</p>
+                                <ul style="font-size: 0.82rem; color: var(--dash-text-muted); margin: 8px 0 14px 18px;">
+                                    <li>Louvre Fast Pass 🏛️</li>
+                                    <li>Eiffel Tower Dinner 🍾</li>
+                                </ul>
+                                <div class="dest-footer">
+                                    <span class="dest-price">$1,150 <span>/ package</span></span>
+                                    <button class="table-action-btn" onclick="window.location.href='404.html'"><i data-lucide="edit"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                     TAB 6: Admin Profile Setup (Expanded)
+                     ========================================== -->
+                <div class="dash-tab-content" id="profileView">
+                    <div class="view-header">
+                        <h2 class="view-title">Admin Profile & Security</h2>
+                    </div>
+
+                    <div class="profile-layout">
+                        <!-- Profile Card -->
+                        <div class="profile-avatar-card">
+                            <div class="profile-avatar-big">
+                                <i data-lucide="user"></i>
+                                <button class="upload-avatar-btn" onclick="window.location.href='404.html'">Change</button>
+                            </div>
+                            <h3 class="profile-name" id="profileCardName">Admin User</h3>
+                            <p class="profile-role">Super Administrator</p>
+                            <p style="font-size: 0.78rem; color: var(--dash-text-muted); margin-top: 8px;">Member since Jan 2025</p>
+                        </div>
+
+                        <!-- Profile Form -->
+                        <div class="profile-form-card">
+                            <h3 class="card-box-title" style="margin-bottom: 20px;">Personal Details</h3>
+                            <form onsubmit="event.preventDefault(); saveAdminProfile();">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Full Name</label>
+                                        <input type="text" id="adminFullName" class="form-input" value="Admin User" required>
+                                        <span class="error-msg" id="adminFullNameError"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Email Address</label>
+                                        <input type="email" id="adminEmail" class="form-input" value="admin@stacklytravels.com" required>
+                                        <span class="error-msg" id="adminEmailError"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Phone Number</label>
+                                        <input type="text" id="adminPhone" class="form-input" value="+1 (555) 382-9492" required>
+                                        <span class="error-msg" id="adminPhoneError"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Office Location</label>
+                                        <input type="text" id="adminLocation" class="form-input" value="Silicon Valley Headquarters" required>
+                                        <span class="error-msg" id="adminLocationError"></span>
+                                    </div>
+                                    <div class="form-group full-width">
+                                        <label class="form-label">Short Bio / Overview</label>
+                                        <textarea id="adminBio" class="form-input form-textarea" style="margin-top:0; margin-bottom:0;" required>Managing and directing tourist bookings and luxury travel destination portfolios for travelers globally at Stackly.</textarea>
+                                        <span class="error-msg" id="adminBioError"></span>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-primary-dash" style="margin-top: 15px;">
+                                    <i data-lucide="save"></i> Save Profile Details
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                     TAB 7: Settings (Expanded)
+                     ========================================== -->
+                <div class="dash-tab-content" id="settingsView">
+                    <div class="view-header">
+                        <h2 class="view-title">Portal Settings & System Control</h2>
+                    </div>
+
+                    <div class="profile-form-card" style="max-width: 850px;">
+                        <h3 class="card-box-title" style="margin-bottom: 24px;">System Preferences</h3>
+                        <div class="settings-section">
+                            <div class="settings-toggle-item">
+                                <div class="settings-info">
+                                    <span class="settings-title">Email Notifications</span>
+                                    <span class="settings-desc">Receive booking status changes and cancellation requests instantly.</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="settings-toggle-item">
+                                <div class="settings-info">
+                                    <span class="settings-title">Automated Booking Confirmation</span>
+                                    <span class="settings-desc">Automatically confirm booking requests if seats are vacant in schedule.</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="settings-toggle-item">
+                                <div class="settings-info">
+                                    <span class="settings-title">Weekly System Database Backup</span>
+                                    <span class="settings-desc">Export and download encrypted copies of customer listings weekly.</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="settings-toggle-item">
+                                <div class="settings-info">
+                                    <span class="settings-title">Two-Factor Authentication (2FA)</span>
+                                    <span class="settings-desc">Require SMS code confirmation on admin log in attempts.</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="dashboard.js"></script>
+</body>
+</html>

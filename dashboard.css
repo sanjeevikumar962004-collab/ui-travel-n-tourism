@@ -112,6 +112,12 @@ body.dashboard-body {
     object-fit: contain;
 }
 
+.logo-img {
+    height: 42px;
+    width: auto;
+    object-fit: contain;
+}
+
 .brand-title {
     font-size: 1.35rem;
     font-weight: 800;
@@ -281,6 +287,7 @@ body.dashboard-body {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 24px;
     border-bottom: 1px solid var(--dash-border);
     position: sticky;
     top: 0;
@@ -290,7 +297,7 @@ body.dashboard-body {
 .header-left {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 20px;
     min-width: 0;
 }
 
@@ -316,7 +323,6 @@ body.dashboard-body {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-width: 320px;
 }
 
 .header-greeting p {
@@ -328,7 +334,7 @@ body.dashboard-body {
 .header-right {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 20px;
 }
 
 .header-icon-btn {
@@ -652,6 +658,7 @@ body.dashboard-body {
     font-weight: 700;
     color: var(--dash-text-dark);
     border-bottom: 1px solid var(--dash-border);
+    white-space: nowrap;
 }
 
 .dash-table td {
@@ -661,6 +668,7 @@ body.dashboard-body {
     color: var(--dash-text-dark);
     border-bottom: 1px solid #f1f5f9;
     vertical-align: middle;
+    white-space: nowrap;
 }
 
 .dash-table tr:last-child td {
@@ -863,12 +871,15 @@ body.dashboard-body {
 
 .trip-card-item {
     display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 10px;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px;
     border-radius: 14px;
     border: 1px solid #f1f5f9;
+    background: #ffffff;
     transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    overflow: hidden;
 }
 
 .trip-card-item:hover {
@@ -877,8 +888,8 @@ body.dashboard-body {
 }
 
 .trip-thumb {
-    width: 72px;
-    height: 58px;
+    width: 60px;
+    height: 60px;
     border-radius: 10px;
     object-fit: cover;
     flex-shrink: 0;
@@ -886,28 +897,45 @@ body.dashboard-body {
 
 .trip-details {
     flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 4px;
+    overflow: hidden;
 }
 
 .trip-title {
-    font-size: 0.92rem;
+    font-size: 0.88rem;
     font-weight: 800;
     color: var(--dash-text-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .trip-date {
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     color: var(--dash-text-muted);
     font-weight: 500;
     display: flex;
     align-items: center;
     gap: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .trip-badge-wrap {
     flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.trip-badge-wrap .badge {
+    padding: 4px 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    white-space: nowrap;
+    border-radius: 20px;
 }
 
 /* Need Help Card */
@@ -1605,14 +1633,40 @@ input:checked + .slider:before {
 
 @media (max-width: 640px) {
     .dash-header {
-        padding: 0 16px;
+        padding: 0 12px;
+        height: 64px;
+        gap: 8px;
+    }
+    .header-left {
+        gap: 8px;
+        flex: 1;
+        min-width: 0;
+    }
+    .header-right {
+        gap: 8px;
+        flex-shrink: 0;
+    }
+    .header-greeting {
+        min-width: 0;
     }
     .header-greeting h1 {
-        font-size: 1.15rem;
-        max-width: 140px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        max-width: none;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
     .header-greeting p {
-        font-size: 0.75rem;
+        display: none;
+    }
+    .header-icon-btn {
+        width: 38px;
+        height: 38px;
+    }
+    .user-avatar-circle {
+        width: 38px;
+        height: 38px;
     }
     .dash-content {
         padding: 16px;
@@ -1756,4 +1810,54 @@ input:checked + .slider:before {
 .web-popup-btn:hover {
     transform: translateY(-2px);
     box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35);
+}
+
+/* 320px - 360px Mobile Responsiveness */
+@media (max-width: 360px) {
+    .dash-header {
+        padding: 0 8px !important;
+        gap: 6px !important;
+    }
+    
+    .header-left {
+        gap: 6px !important;
+        flex: 1;
+        min-width: 0;
+    }
+    
+    .header-right {
+        gap: 6px !important;
+    }
+    
+    .header-greeting h1 {
+        font-size: 0.85rem !important;
+    }
+
+    .dash-content {
+        padding: 12px !important;
+    }
+
+    .card-box {
+        padding: 12px !important;
+    }
+
+    .stat-card {
+        padding: 12px !important;
+    }
+    
+    /* Ensure action buttons wrap or resize well */
+    .profile-btn {
+        padding: 6px 8px !important;
+        gap: 4px !important;
+    }
+    
+    .header-icon-btn {
+        width: 34px !important;
+        height: 34px !important;
+    }
+    
+    .user-avatar-circle {
+        width: 30px !important;
+        height: 30px !important;
+    }
 }

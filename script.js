@@ -630,10 +630,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const btnSearchPackages = document.getElementById('btnSearchPackages');
         if (btnSearchPackages) {
             btnSearchPackages.addEventListener('click', () => {
-                const availSection = document.querySelector('.available-pkgs-section');
-                if (availSection) {
-                    availSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
+                window.location.href = '404.html';
             });
         }
     }

@@ -344,6 +344,9 @@ a {
     gap: 10px;
     flex-shrink: 0;
     position: relative;
+}
+
+.navbar-header .brand-logo {
     z-index: 201; /* Stay visible on top of mobile menu drawer */
 }
 
@@ -4237,6 +4240,45 @@ a {
     
     .auth-title {
         font-size: 1.5rem !important;
+    }
+    
+    /* Destinations & Packages page 320px optimizations */
+    .dest-top-bar {
+        padding: 12px !important;
+        gap: 12px !important;
+    }
+    
+    .dest-sidebar-card, .packages-sidebar-card {
+        padding: 16px !important;
+    }
+    
+    .package-card-content {
+        padding: 16px !important;
+    }
+    
+    .package-card-footer {
+        padding-top: 12px !important;
+        gap: 8px !important;
+    }
+    
+    /* Book Now page 320px optimizations */
+    .book-form-card {
+        padding: 16px !important;
+    }
+    
+    .wizard-progress-bar {
+        gap: 10px !important;
+        margin: 20px 0 24px 0 !important;
+    }
+    
+    .step-num {
+        width: 30px !important;
+        height: 30px !important;
+        font-size: 0.8rem !important;
+    }
+    
+    .wizard-line {
+        max-width: 60px !important;
     }
 }
 
